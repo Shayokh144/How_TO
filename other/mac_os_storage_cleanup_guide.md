@@ -41,6 +41,11 @@ rm -rf ~/Library/Developer/Xcode/iOS\ DeviceSupport/*
 rm -rf ~/Library/Caches/com.apple.dt.Xcode
 ```
 
+**Clear Xcode documentation cache (re-downloads when you open docs):**
+```bash
+rm -rf ~/Library/Developer/Xcode/DocumentationCache
+```
+
 **Delete unavailable/disconnected simulators:**
 ```bash
 xcrun simctl delete unavailable
@@ -72,7 +77,37 @@ rm -rf ~/Library/Android/sdk/ndk/*
 
 ---
 
-## 4. General macOS Cache Clear
+## 4. Build Tool & Package Manager Caches (~10GB - 40GB+)
+
+Gradle, npm, SwiftPM, CocoaPods, Go, and Homebrew all keep downloaded packages and build outputs forever. Everything here is re-downloaded on the next build, so the only cost is a slower first build.
+
+**Gradle caches and daemons (often the biggest one, 20GB+):**
+
+Stop running Gradle daemons first (or quit Android Studio), then delete:
+```bash
+pkill -f GradleDaemon; pkill -f KotlinCompileDaemon
+rm -rf ~/.gradle/caches ~/.gradle/daemon
+```
+*(Keep `~/.gradle/wrapper` and `~/.gradle/gradle.properties`. The wrapper holds Gradle distributions, and the properties file may hold your signing or proxy settings.)*
+
+**npm cache:**
+```bash
+npm cache clean --force
+```
+
+**SwiftPM, CocoaPods, and Go build caches:**
+```bash
+rm -rf ~/Library/Caches/{org.swift.swiftpm,CocoaPods,go-build}
+```
+
+**Homebrew (old versions and downloads):**
+```bash
+brew cleanup -s
+```
+
+---
+
+## 5. General macOS Cache Clear
 
 It is good practice to occasionally clear your everyday application caches (browsers, Spotify, Discord, etc.).
 
@@ -85,7 +120,7 @@ It is good practice to occasionally clear your everyday application caches (brow
 
 ---
 
-## 5. Check Time Machine Snapshots
+## 6. Check Time Machine Snapshots
 
 If you use Time Machine but haven't plugged in your drive recently, macOS hides backups on your internal drive.
 
