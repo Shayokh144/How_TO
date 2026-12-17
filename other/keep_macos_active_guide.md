@@ -31,6 +31,31 @@ By default, `caffeinate` lets the screen turn off while keeping the system proce
 caffeinate -d ./my_long_script.sh
 ```
 
+### Method 4: Keep the system awake for a set time
+Use the `-t` flag with a duration in seconds. For three hours, that is `3 × 3600 = 10800`:
+
+```bash
+caffeinate -i -t 10800
+```
+
+To keep using the same terminal tab, run it in the background:
+
+```bash
+caffeinate -i -t 10800 &
+```
+
+To keep the display awake as well, add the `-d` flag:
+
+```bash
+caffeinate -di -t 10800
+```
+
+**Stop it early:** Press `Ctrl + C` if it is running in the foreground. If you backgrounded it, run:
+
+```bash
+killall caffeinate
+```
+
 ---
 
 ## Part 2: Keeping Commands Running After Closing Terminal
